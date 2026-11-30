@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import route from './assets/Route.js';
 
 
@@ -6,14 +6,38 @@ export default function Register() {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-   // console.log(route);
+
+    const toConnect = async (e) => {
+        e.preventDefault();
+        let url = route.register;
+        console.log(url)
+        try {
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ "email": email, "password": password })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP : ${response.status}`);
+            }
+            const data = await response.json();
+            console.log(data)
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+
 
 
     return (
         <>
             <div className="container">
                 <div className="row">
-                    <form>
+                    <form onSubmit={toConnect}>
                         <div className="mb-3">
                             <label htmlFor="email" className="form-label">Email</label>
                             <input type="email" className="form-control" id="email" aria-describedby="emailHelp"
@@ -24,7 +48,7 @@ export default function Register() {
                             />
                         </div>
                         <div className="mb-3">
-                            <label htmlFor="id" className="form-label">Mot de passe</label>
+                            <label htmlFor="password" className="form-label">Mot de passe</label>
                             <input type="password" className="form-control" id="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
