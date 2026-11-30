@@ -1,8 +1,8 @@
-const base = import.meta.env.CLIENT_URL;
+const base = import.meta.env.VITE_CLIENT_URL;
 
 const route = {
-    "login": "/auth/login",
-    "register": "/auth/register"
+    "login": base + "/auth/login",
+    "register": base + "/auth/register"
 }
 
 export default route;
