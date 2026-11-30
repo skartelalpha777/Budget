@@ -15,10 +15,13 @@ export default function Navbar() {
                         className="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <a className="nav-link" href="">Accueil</a>
+                                <a className="nav-link" href="">Mon Budget</a>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="">Administration</a>
+                                <a className="nav-link" href="">Tableau de bord</a>
+                            </li>
+                            <li className="nav-item">
+                                <a className="nav-link" href="">Transactions</a>
                             </li>
                         </ul>
                         <ul
