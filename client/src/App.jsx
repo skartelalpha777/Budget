@@ -4,6 +4,7 @@ import Navbar from './Navbabr';
 import './App.css'
 import { useState } from 'react';
 import Transations from './Transactions';
+import Register from './Register';
 
 function App() {
   const [transactions, setTrasactions] = useState([]);
@@ -11,6 +12,7 @@ function App() {
     <>
       < Navbar />
       < Transations transactions={transactions} setTransactions={setTrasactions} />
+      <Register />
     </>
   )
 }
