@@ -66,7 +66,7 @@ const login = async (req, res) => {
 
     try {
         let user = await User.findOne({ email: email });
-       const hash = user && await bcrypt.compare(passwordHash, user.passwordHash);
+        const hash = user && await bcrypt.compare(passwordHash, user.passwordHash);
         if (user && hash) {
 
             const token = jwt.sign(
