@@ -9,5 +9,7 @@ const transactionZod = z.object({
     date: z.date(),
     tags: z.array().max(5, "Maximum 5 éléments dans le tableau"),
 });
+// Rend tous les champs optionnels pour la mise à jour (edit)--> patch
+const updateTransactionZod = transactionZod.partial();
 
-module.exports = transactionZod;
+module.exports = { transactionZod, updateTransactionZod };

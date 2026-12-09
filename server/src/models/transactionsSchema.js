@@ -22,10 +22,11 @@ const transactionsSchemas = mongoose.Schema.create({
         type: String
     },
     date: {
-        type: Date,
+        type: String,
+        format: Date,
         required: true
     },
-    tag: {
+    tags: {
         type: Array,
         maxLength: 5,
         required: false

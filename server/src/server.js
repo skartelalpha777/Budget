@@ -1,7 +1,8 @@
 require('dotenv').config();
 const User = require('./models/userSchema');
-const userRoute = require('./routes/userRoutes');
-const transactionsRoute = require('./routes/transactionsRoute');
+const userRoutes = require('./routes/userRoutes');
+const categorieRoutes = require('./routes/categorieRoutes');
+const transactionRoutes = require('./routes/transactionsRoutes');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');   
@@ -29,8 +30,9 @@ const connexion = async () => {
     console.error('Impossible de se connecter à MongoDB :', erreur.message);
   };
 }
-app.use("/api", userRoute);
-app.use("/api", transactionsRoute);
+app.use("/api", userRoutes);
+app.use("/api", transactionRoutes);
+app.use("/api", categorieRoutes);
 connexion();
 
 

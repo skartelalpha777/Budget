@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const categorieSchema = mongoose.Schema.create({
 
@@ -11,9 +11,10 @@ const categorieSchema = mongoose.Schema.create({
         required: true,
     },
     couleur: {
-        type: String
+        type: String,
+        required: false
     },
 
 });
 
-export default mongoose.model('Categorie', categorieSchema);
+module.exports = mongoose.model('Categorie', categorieSchema);
