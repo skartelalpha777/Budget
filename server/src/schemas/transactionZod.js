@@ -1,0 +1,13 @@
+const z = require("zod");
+
+const transactionZod = z.object({
+    userId: z.string(),
+    categorieId: z.string(),
+    type: z.string(),
+    montant: z.number(),
+    description: z.string(),
+    date: z.date(),
+    tags: z.array().max(5, "Maximum 5 éléments dans le tableau"),
+});
+
+module.exports = transactionZod;
