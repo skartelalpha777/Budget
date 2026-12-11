@@ -23,7 +23,7 @@ export default function Navbar() {
                                 <a className="nav-link" href="">Tableau de bord</a>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="">Transactions</a>
+                                <Link to="/transactions" className="nav-link" >Transactions</Link>
                             </li>
                         </ul>
                         <ul
