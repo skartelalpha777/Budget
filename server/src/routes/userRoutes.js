@@ -59,7 +59,7 @@ const login = async (req, res) => {
 
     const result = userZod.safeParse(req.body);
     if (!result.success) {
-        return res.status(400).json({ message: result.error });   // ZodError instance
+        return res.status(400).json({ message: result.error });   
     }
 
     const { email, passwordHash } = req.body || {};

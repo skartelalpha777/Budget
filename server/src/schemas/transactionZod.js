@@ -3,7 +3,7 @@ const z = require("zod");
 const transactionZod = z.object({
     userId: z.string(),
     categorieId: z.string(),
-    type: z.string(),
+    type: z.string().toLowerCase(),
     montant: z.number(),
     description: z.string(),
     date: z.date(),

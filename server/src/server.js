@@ -1,5 +1,4 @@
 require('dotenv').config();
-const User = require('./models/userSchema');
 const userRoutes = require('./routes/userRoutes');
 const categorieRoutes = require('./routes/categorieRoutes');
 const transactionRoutes = require('./routes/transactionsRoutes');

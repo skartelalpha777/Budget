@@ -3,12 +3,13 @@ const mongoose = require("mongoose");
 const categorieSchema = mongoose.Schema.create({
 
     userId: {
-        type: Number,
+        type: String,
         required: true,
     },
     nom: {
         type: String,
         required: true,
+        uppercase: true,
     },
     couleur: {
         type: String,

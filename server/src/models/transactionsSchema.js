@@ -12,7 +12,8 @@ const transactionsSchemas = mongoose.Schema.create({
     },
     type: {
         type: String,
-        required: true
+        required: true,
+        lowercase: true,
     },
     montant: {
         type: Number,
